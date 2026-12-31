@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}<main><h2>My bookings</h2>
+{% for b in rows %}<article class="info"><h3>{{ b.pg }}</h3><p>From {{ b.move_in }} for {{ b.months }} months. Status: <strong>{{ b.status }}</strong></p>
+{% if b.status in ['Pending','Approved'] %}<form method="post" action="{{ url_for('cancel', bid=b.id) }}"><input type="hidden" name="csrf" value="{{ session.csrf }}"><button>Cancel booking</button></form>{% endif %}</article>
+{% else %}<p>No bookings yet. <a href="/">Browse PGs</a></p>{% endfor %}</main>{% endblock %}

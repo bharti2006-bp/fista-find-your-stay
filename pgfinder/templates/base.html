@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FiSta, find your stay</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet"></head><body>
+<nav><a class="logo" href="{{ url_for('home') }}" aria-label="FiSta">F<span class="roof">&#305;</span><em>Sta</em></a><div>
+{% if session.uid %}<a href="{{ url_for('shortlist') }}">My shortlist</a><a href="{{ url_for('bookings') }}">My bookings</a>{% if session.admin %}<a href="{{ url_for('admin') }}">Admin</a>{% endif %}
+<form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf" value="{{ session.csrf }}"><button class="link">Log out {{ session.name }}</button></form>
+{% else %}<a href="{{ url_for('login') }}">Log in</a><a class="btn" href="{{ url_for('signup') }}">Sign up</a>{% endif %}
+</div></nav>
+{% for m in get_flashed_messages() %}<p class="flash" role="alert">{{ m }}</p>{% endfor %}
+{% block body %}{% endblock %}
+</body></html>

@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block body %}<main><h2>My shortlist</h2>
+{% if items %}{% include "cards.html" %}{% else %}<p>Nothing saved yet. <a href="/">Browse PGs</a></p>{% endif %}</main>{% endblock %}

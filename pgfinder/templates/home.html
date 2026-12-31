@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block body %}
+<header><h1>Find your stay.</h1><p class="lead">Handpicked PG stays for students and working people.</p>
+<form class="search">
+<input name="q" value="{{ f.q }}" placeholder="Name or locality" aria-label="Name or locality">
+<select name="city" aria-label="City"><option value="">All cities</option>{% for c in cities %}<option {{ 'selected' if f.city==c }}>{{ c }}</option>{% endfor %}</select>
+<select name="budget" aria-label="Budget"><option value="">Any budget</option>{% for b in ['5000','6500','8000'] %}<option value="{{ b }}" {{ 'selected' if f.budget==b }}>Up to ₹{{ b }}</option>{% endfor %}</select>
+<select name="gender" aria-label="Gender"><option value="">Any gender</option>{% for v in ['male','female'] %}<option value="{{ v }}" {{ 'selected' if f.gender==v }}>{{ v|capitalize }}</option>{% endfor %}</select>
+<select name="sort" aria-label="Sort"><option value="">Top rated</option><option value="low" {{ 'selected' if f.sort=='low' }}>Lowest price</option><option value="high" {{ 'selected' if f.sort=='high' }}>Highest price</option></select>
+<button class="btn">Search</button></form></header>
+<main>{% if items %}{% include "cards.html" %}{% else %}<p>No PG matches these filters. <a href="/">Clear filters</a></p>{% endif %}</main>
+{% endblock %}

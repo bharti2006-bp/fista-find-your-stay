@@ -1,0 +1,7 @@
+<div class="grid">{% for p in items %}
+<article><a class="cover c{{ p.id % 3 }}" href="{{ url_for('detail', pid=p.id) }}">{{ p.locality }}<small>{{ p.city }}</small></a>
+<div class="info"><h3>{{ p.name }}</h3><p>{{ p.gender|capitalize }}, rated {{ p.rating }}</p><p>{{ p.amenities }}</p>
+<div class="row"><strong>₹{{ "{:,}".format(p.price) }}/month</strong>
+<form method="post" action="{{ url_for('toggle', pid=p.id) }}"><input type="hidden" name="csrf" value="{{ session.csrf }}">
+<button class="save {{ 'on' if p.id in saved }}">{{ '♥ Saved' if p.id in saved else '♡ Save' }}</button></form></div></div></article>
+{% endfor %}</div>

@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}<main class="narrow"><h2>{{ 'Edit PG' if p else 'Add PG' }}</h2>
+<form method="post" class="stack"><input type="hidden" name="csrf" value="{{ session.csrf }}">
+{% for k in ['name','city','locality','price','rating','amenities','about'] %}<label>{{ k|capitalize }} <input name="{{ k }}" value="{{ p[k] if p }}" {{ 'required' if k not in ['amenities','about'] }} style="width:100%"></label>{% endfor %}
+<label>Gender <select name="gender">{% for v in ['male','female','unisex'] %}<option {{ 'selected' if p and p['gender']==v }}>{{ v }}</option>{% endfor %}</select></label>
+<button class="btn">Save PG</button></form></main>{% endblock %}

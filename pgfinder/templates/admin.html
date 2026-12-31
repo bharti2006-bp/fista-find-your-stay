@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}<main><h2>Booking requests</h2>
+{% for b in rows %}<article class="info"><h3>{{ b.pg }}</h3><p>{{ b.guest }}, {{ b.email }}, {{ b.phone }}</p><p>From {{ b.move_in }} for {{ b.months }} months. Status: <strong>{{ b.status }}</strong></p>
+{% if b.status=='Pending' %}<div class="row" style="justify-content:start">{% for s,label in [('Approved','Approve'),('Rejected','Reject')] %}<form method="post" action="{{ url_for('decide', bid=b.id, status=s) }}"><input type="hidden" name="csrf" value="{{ session.csrf }}"><button>{{ label }}</button></form>{% endfor %}</div>{% endif %}</article>
+{% else %}<p>No requests yet.</p>{% endfor %}
+<h2>Properties</h2><p><a class="btn" href="{{ url_for('edit') }}">Add PG</a></p>
+{% for p in items %}<div class="row info"><span>{{ p.name }}, {{ p.city }}</span><a href="{{ url_for('edit', pid=p.id) }}">Edit</a>
+<form method="post" action="{{ url_for('delete', pid=p.id) }}" onsubmit="return confirm('Delete this PG and its bookings?')"><input type="hidden" name="csrf" value="{{ session.csrf }}"><button>Delete</button></form></div>{% endfor %}</main>{% endblock %}
